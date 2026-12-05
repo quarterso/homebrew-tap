@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  style:
+    name: brew style
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: brew style Formula/
+
+  audit:
+    name: brew audit --strict
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Expose the checkout as the quarterso/tap tap
+        # `brew audit [path]` is disabled in Homebrew 7; audit must be by name,
+        # which needs the formulae to live under a tap.
+        run: |
+          TAP="$(brew --repository)/Library/Taps/quarterso/homebrew-tap"
+          mkdir -p "$(dirname "$TAP")"
+          ln -s "$PWD" "$TAP"
+      - run: brew audit --strict quarterso/tap/quarter-ingest quarterso/tap/quarter-guard
+
+  install-test:
+    name: install + test (${{ matrix.os }} / ${{ matrix.formula }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+        formula: [quarter-ingest, quarter-guard]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Expose the checkout as the quarterso/tap tap
+        # Homebrew 7 rejects installing a formula by file path ("formulae must
+        # be in a tap"), so the checkout is linked in as the tap and the
+        # formulae are referenced by name. Release assets are public, so no
+        # token is needed to download them.
+        run: |
+          TAP="$(brew --repository)/Library/Taps/quarterso/homebrew-tap"
+          mkdir -p "$(dirname "$TAP")"
+          ln -s "$PWD" "$TAP"
+      - name: brew install
+        run: brew install --formula quarterso/tap/${{ matrix.formula }}
+      - name: brew test
+        run: brew test quarterso/tap/${{ matrix.formula }}
+      - name: run the installed binary for real
+        run: ${{ matrix.formula }} --version
+
+  secrets:
+    # gitleaks over the whole history, from the official release checked against its published SHA-256.
+    name: secrets (gitleaks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: |
+          curl -sSfL -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git . --no-banner --redact

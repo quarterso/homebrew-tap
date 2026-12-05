@@ -1,0 +1,6 @@
+# Build and editor noise
+*.tar.gz
+SHA256SUMS
+__pycache__/
+*.pyc
+.DS_Store
