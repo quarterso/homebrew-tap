@@ -17,6 +17,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Put Homebrew on PATH (the Linux runner installs it outside PATH)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
       - run: brew style Formula/
 
   audit:
@@ -27,6 +30,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Put Homebrew on PATH (the Linux runner installs it outside PATH)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
       - name: Expose the checkout as the quarterso/tap tap
         # `brew audit [path]` is disabled in Homebrew 7; audit must be by name,
         # which needs the formulae to live under a tap.
@@ -49,6 +55,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Put Homebrew on PATH (the Linux runner installs it outside PATH)
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
       - name: Expose the checkout as the quarterso/tap tap
         # Homebrew 7 rejects installing a formula by file path ("formulae must
         # be in a tap"), so the checkout is linked in as the tap and the
