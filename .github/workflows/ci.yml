@@ -40,6 +40,10 @@ jobs:
           TAP="$(brew --repository)/Library/Taps/quarterso/homebrew-tap"
           mkdir -p "$(dirname "$TAP")"
           ln -s "$PWD" "$TAP"
+      - name: Trust the tap
+        # Homebrew 7 will not load a formula for audit from a tap it has not been told to trust. Installing by
+        # the full tap name trusts it, which is why the install tests pass without this step.
+        run: brew trust quarterso/tap
       - run: brew audit --strict quarterso/tap/quarter-ingest quarterso/tap/quarter-guard
 
   install-test:
