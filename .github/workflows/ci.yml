@@ -44,7 +44,7 @@ jobs:
         # Homebrew 7 will not load a formula for audit from a tap it has not been told to trust. Installing by
         # the full tap name trusts it, which is why the install tests pass without this step.
         run: brew trust quarterso/tap
-      - run: brew audit --strict quarterso/tap/quarter-ingest quarterso/tap/quarter-guard
+      - run: brew audit --strict quarterso/tap/quarter-ingest quarterso/tap/quarter-guard quarterso/tap/quarter-receipt
 
   install-test:
     name: install + test (${{ matrix.os }} / ${{ matrix.formula }})
@@ -54,7 +54,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, macos-15]
-        formula: [quarter-ingest, quarter-guard]
+        formula: [quarter-ingest, quarter-guard, quarter-receipt]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,7 +76,9 @@ jobs:
       - name: brew test
         run: brew test quarterso/tap/${{ matrix.formula }}
       - name: run the installed binary for real
-        run: ${{ matrix.formula }} --version
+        # quarter-receipt has no --version flag yet, so it prints its commands instead.
+        run: |
+          if [ "${{ matrix.formula }}" = quarter-receipt ]; then quarter-receipt help; else ${{ matrix.formula }} --version; fi
 
   secrets:
     # gitleaks over the whole history, from the official release checked against its published SHA-256.

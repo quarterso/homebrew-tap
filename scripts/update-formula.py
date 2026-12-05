@@ -33,6 +33,11 @@ TOOLS = {
         "klass": "QuarterGuard",
         "desc": "Check Python, JavaScript and TypeScript code for money mistakes",
     },
+    "receipts": {
+        "binary": "quarter-receipt",
+        "klass": "QuarterReceipt",
+        "desc": "Sign answers as receipts and verify them offline",
+    },
 }
 
 
@@ -111,6 +116,12 @@ def main():
         '    assert_match version.to_s, '
         'shell_output("#{bin}/' + meta["binary"] + ' --version")',
     ]
+    if tool == "receipts":
+        # quarter-receipt has no --version flag yet: check its commands and that keygen writes a key.
+        test_lines = [
+            '    assert_match "verify", shell_output("#{bin}/' + meta["binary"] + ' help")',
+            '    assert_match(/"key":"\\h{64}"/, shell_output("#{bin}/' + meta["binary"] + ' keygen #{testpath}/key"))',
+        ]
     if tool == "guard":
         test_lines += [
             '    # Money read through a float trips rule C1; guard then exits 1.',
