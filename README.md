@@ -25,8 +25,8 @@ token.
 
 | Formula          | Tool                    | Version |
 | ---------------- | ----------------------- | ------- |
-| `quarter-ingest` | Quarter ledger ingest   | 0.3.2   |
-| `quarter-guard`  | Quarter policy guard    | 0.3.0   |
+| `quarter-ingest` | Reads bank and payment exports | 0.3.2   |
+| `quarter-guard`  | Checks code for money mistakes | 0.3.0   |
 
 Each formula downloads a prebuilt release binary pinned to an exact tag (one
 per platform: macOS arm64, macOS x86_64, Linux x86_64). There are no source

@@ -1,5 +1,5 @@
 class QuarterIngest < Formula
-  desc "Quarter ledger ingest CLI"
+  desc "Read bank and payment exports into records that cite their source line"
   homepage "https://quarterfi.com/tools/"
   license "Apache-2.0"
 

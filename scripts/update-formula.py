@@ -26,12 +26,12 @@ TOOLS = {
     "ingest": {
         "binary": "quarter-ingest",
         "klass": "QuarterIngest",
-        "desc": "Quarter ledger ingest CLI",
+        "desc": "Read bank and payment exports into records that cite their source line",
     },
     "guard": {
         "binary": "quarter-guard",
         "klass": "QuarterGuard",
-        "desc": "Quarter policy guard CLI",
+        "desc": "Check Python, JavaScript and TypeScript code for money mistakes",
     },
 }
 

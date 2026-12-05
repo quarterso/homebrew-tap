@@ -1,5 +1,5 @@
 class QuarterGuard < Formula
-  desc "Quarter policy guard CLI"
+  desc "Check Python, JavaScript and TypeScript code for money mistakes"
   homepage "https://quarterfi.com/tools/"
   license "Apache-2.0"
 
