@@ -46,6 +46,38 @@ jobs:
         run: brew trust quarterso/tap
       - run: brew audit --strict quarterso/tap/quarter-ingest quarterso/tap/quarter-guard quarterso/tap/quarter-receipt
 
+  latest:
+    name: each formula is its tool's latest release
+    # Ingest 0.3.7 and Guard 0.3.2 shipped while this tap still installed the release before. Each formula's version
+    # (from its download URL) must equal the latest published release of its repository.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare each formula with its repository's latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fail=0
+          for f in Formula/*.rb; do
+            ref=$(grep -o 'github.com/quarterso/[a-z-]*/releases/download/v[0-9.]*' "$f" | sort -u)
+            if [ "$(printf '%s\n' "$ref" | wc -l)" -ne 1 ]; then
+              echo "$f: its download URLs name more than one release: $ref"; fail=1; continue
+            fi
+            repo=$(printf '%s' "$ref" | cut -d/ -f3)
+            pinned=${ref##*/}
+            latest=$(gh api "repos/quarterso/$repo/releases/latest" --jq .tag_name)
+            if [ -z "$latest" ]; then echo "$f: could not read the latest release of quarterso/$repo"; fail=1; continue; fi
+            if [ "$pinned" = "$latest" ]; then
+              echo "$f: $pinned is the latest release of quarterso/$repo"
+            else
+              echo "$f: installs $pinned, but quarterso/$repo's latest release is $latest"; fail=1
+            fi
+          done
+          exit $fail
+
   install-test:
     name: install + test (${{ matrix.os }} / ${{ matrix.formula }})
     runs-on: ${{ matrix.os }}
