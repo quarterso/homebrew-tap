@@ -5,19 +5,19 @@ class QuarterGuard < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/quarterso/guard/releases/download/v0.3.2/quarter-guard-v0.3.2-aarch64-apple-darwin.tar.gz"
-      sha256 "9f915dbf0a9dac26d5a2ac9c2da770e803ebd05c9f5a3effe159f3fa5eabc3a8"
+      url "https://github.com/quarterso/guard/releases/download/v0.3.3/quarter-guard-v0.3.3-aarch64-apple-darwin.tar.gz"
+      sha256 "f6124226aac96d9d4f2e253389b1adb5c7b323c3d8dbbd89b77a4f3aa2853c22"
     end
     on_intel do
-      url "https://github.com/quarterso/guard/releases/download/v0.3.2/quarter-guard-v0.3.2-x86_64-apple-darwin.tar.gz"
-      sha256 "3c578bc535e55f8e2082b87ef4a1bf82be77795795eebcaea5c5ff98c26cf305"
+      url "https://github.com/quarterso/guard/releases/download/v0.3.3/quarter-guard-v0.3.3-x86_64-apple-darwin.tar.gz"
+      sha256 "4cc1efcbe5c7af229f4e660bc9fd54a49cfdca7a1e2c5b05bcd5fc7ce46e961a"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/quarterso/guard/releases/download/v0.3.2/quarter-guard-v0.3.2-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "785fe724603bcb42c397934e5e7ce743d755ca88ad4b7b7f4a1d63aad797e49b"
+      url "https://github.com/quarterso/guard/releases/download/v0.3.3/quarter-guard-v0.3.3-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "ad7f38da66c2be6fd9746b801dac92c2345a8c8305fdf63a3d96dfc00056380a"
     end
   end
 
