@@ -5,19 +5,19 @@ class QuarterIngest < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/quarterso/ingest/releases/download/v0.3.11/quarter-ingest-v0.3.11-aarch64-apple-darwin.tar.gz"
-      sha256 "2c88103581fa2f08ad247cf0250214ef3d64460143e207b7dd3da93d5c1275e5"
+      url "https://github.com/quarterso/ingest/releases/download/v0.3.12/quarter-ingest-v0.3.12-aarch64-apple-darwin.tar.gz"
+      sha256 "6464a951cc721e560341ed9107cf5e3de06fe2cf074430219f6edb9cfea81a0d"
     end
     on_intel do
-      url "https://github.com/quarterso/ingest/releases/download/v0.3.11/quarter-ingest-v0.3.11-x86_64-apple-darwin.tar.gz"
-      sha256 "e66b1e869949a084a8471abb81534eaa94cc588417bb5813f9171be67ac3c8f6"
+      url "https://github.com/quarterso/ingest/releases/download/v0.3.12/quarter-ingest-v0.3.12-x86_64-apple-darwin.tar.gz"
+      sha256 "c6c67aa68ac786235e04cc27a8400c1a9c09085deef8fcd2d347ac8b97700817"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/quarterso/ingest/releases/download/v0.3.11/quarter-ingest-v0.3.11-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "7a370045a2621ad3185f689744e9a240f61912258ed7d0991ef08316e1211a4a"
+      url "https://github.com/quarterso/ingest/releases/download/v0.3.12/quarter-ingest-v0.3.12-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "76d1a69a5814e84bfc193050500e9edc2f7d0b9de0d444b3dbbfb447f9b1631b"
     end
   end
 
